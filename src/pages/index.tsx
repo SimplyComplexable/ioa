@@ -1,118 +1,121 @@
-import Image from "next/image";
-import { Inter } from "next/font/google";
+import Brands, { BrandsProps } from "@/components/Brands";
+import DynamicComponent from "@/components/DynamicComponent";
+import Hero, { HeroProps } from "@/components/Hero";
+import TextSection, { TextSectionProps } from "@/components/TextSection";
+import { GetStaticProps } from "next";
+import React from "react";
+import nav from "@/data/nav.json";
 
-const inter = Inter({ subsets: ["latin"] });
+interface HomeProps {
+  sections: Array<HeroProps | BrandsProps | TextSectionProps>;
+}
 
-export default function Home() {
+const componentTypes = {
+  brands: Brands,
+  text: TextSection,
+  hero: Hero,
+};
+
+export default function Home({ sections }: HomeProps) {
   return (
-    <main
-      className={`flex min-h-screen flex-col items-center justify-between p-24 ${inter.className}`}
-    >
-      <div className="z-10 max-w-5xl w-full items-center justify-between font-mono text-sm lg:flex">
-        <p className="fixed left-0 top-0 flex w-full justify-center border-b border-gray-300 bg-gradient-to-b from-zinc-200 pb-6 pt-8 backdrop-blur-2xl dark:border-neutral-800 dark:bg-zinc-800/30 dark:from-inherit lg:static lg:w-auto  lg:rounded-xl lg:border lg:bg-gray-200 lg:p-4 lg:dark:bg-zinc-800/30">
-          Get started by editing&nbsp;
-          <code className="font-mono font-bold">src/pages/index.tsx</code>
-        </p>
-        <div className="fixed bottom-0 left-0 flex h-48 w-full items-end justify-center bg-gradient-to-t from-white via-white dark:from-black dark:via-black lg:static lg:h-auto lg:w-auto lg:bg-none">
-          <a
-            className="pointer-events-none flex place-items-center gap-2 p-8 lg:pointer-events-auto lg:p-0"
-            href="https://vercel.com?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            By{" "}
-            <Image
-              src="/vercel.svg"
-              alt="Vercel Logo"
-              className="dark:invert"
-              width={100}
-              height={24}
-              priority
-            />
-          </a>
-        </div>
-      </div>
-
-      <div className="relative flex place-items-center before:absolute before:h-[300px] before:w-full sm:before:w-[480px] before:-translate-x-1/2 before:rounded-full before:bg-gradient-radial before:from-white before:to-transparent before:blur-2xl before:content-[''] after:absolute after:-z-20 after:h-[180px] after:w-full sm:after:w-[240px] after:translate-x-1/3 after:bg-gradient-conic after:from-sky-200 after:via-blue-200 after:blur-2xl after:content-[''] before:dark:bg-gradient-to-br before:dark:from-transparent before:dark:to-blue-700/10 after:dark:from-sky-900 after:dark:via-[#0141ff]/40 before:lg:h-[360px]">
-        <Image
-          className="relative dark:drop-shadow-[0_0_0.3rem_#ffffff70] dark:invert"
-          src="/next.svg"
-          alt="Next.js Logo"
-          width={180}
-          height={37}
-          priority
+    <>
+      {sections.map((props, index) => (
+        <DynamicComponent
+          key={index}
+          _componentTypes={componentTypes}
+          {...props}
         />
-      </div>
-
-      <div className="mb-32 grid text-center lg:max-w-5xl lg:w-full lg:mb-0 lg:grid-cols-4 lg:text-left">
-        <a
-          href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Docs{" "}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
+      ))}
+      <section className="bg-purple-100 w-full mt-24">
+        <div className="max-w-screen-lg mx-auto py-12 md:py-20 w-full px-4">
+          <h2 className="mb-4" id="contact-us">
+            Contact Us
           </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Find in-depth information about Next.js features and API.
-          </p>
-        </a>
-
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Learn{" "}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Learn about Next.js in an interactive course with&nbsp;quizzes!
-          </p>
-        </a>
-
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Templates{" "}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            Discover and deploy boilerplate example Next.js&nbsp;projects.
-          </p>
-        </a>
-
-        <a
-          href="https://vercel.com/new?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          className="group rounded-lg border border-transparent px-5 py-4 transition-colors hover:border-gray-300 hover:bg-gray-100 hover:dark:border-neutral-700 hover:dark:bg-neutral-800/30"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2 className={`mb-3 text-2xl font-semibold`}>
-            Deploy{" "}
-            <span className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
-              -&gt;
-            </span>
-          </h2>
-          <p className={`m-0 max-w-[30ch] text-sm opacity-50 text-balance`}>
-            Instantly deploy your Next.js site to a shareable URL with Vercel.
-          </p>
-        </a>
-      </div>
-    </main>
+          <div className="max-w-3xl mx-auto">
+            <p className="px-12">
+              To hear more about our vast collection give us a call at{" "}
+              <a href="tel:8014873274">(801) 487-3274</a> or come see for
+              yourself at our store front located at
+            </p>
+            <p className="px-12 mt-2 mb-4 text-center">
+              3410 S 300 W, South Salt Lake, UT 84115
+            </p>
+            <div className="grid grid-flow-col gap-x-4 px-12 justify-center">
+              <a href="https://maps.app.goo.gl/ctxT9KSn7mcgByFP9">
+                Google Maps
+              </a>
+              <a href="https://maps.apple.com/?address=3412%20S%20300%20W,%20Suite%20A,%20Salt%20Lake%20City,%20UT%2084115,%20United%20States&auid=5535646742965963152&ll=40.697254,-111.900215&lsp=9902&q=Inside%20Out%20Architecturals">
+                Apple Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
+
+export const getStaticProps: GetStaticProps = async () => {
+  return {
+    props: {
+      nav,
+      sections: [
+        { __type: "hero", image: "/images/hero.png", title: "Pure Aesthetic" },
+        {
+          __type: "text",
+          title: "Our Brands",
+          content: [
+            "Inside Out Architecturals is Utah’s premier decorative tile showroom. Where the function of tile isn’t compromised by an aesthetic that meets your needs, your style.",
+            "We source only the highest quality brands with the most stunning and unique designs.",
+          ],
+        },
+        {
+          __type: "brands",
+          items: [
+            {
+              title: "First",
+              image: "/images/brands/first.png",
+            },
+            {
+              title: "Second",
+              image: "/images/brands/third.png",
+            },
+            {
+              title: "Third",
+              image: "/images/brands/second.png",
+            },
+          ],
+        },
+        {
+          __type: "text",
+          title: "Our Team",
+          content: [
+            "We're are a woman-owned small-business founded in 2010. We pride ourselves on building a close relationship with our clients that allows us to create beautiful tile creations together.",
+          ],
+        },
+        {
+          __type: "brands",
+          aspectRatio: "square",
+          alignment: "end",
+          items: [
+            {
+              title: "Leah",
+              image: "/images/team/leah.png",
+              text: "Xiphiass sunt liberis de bassus tumultumque. Vae, domesticus abactus!",
+            },
+            {
+              title: "Anna",
+              image: "/images/team/leah.png",
+              text: "Xiphiass sunt liberis de bassus tumultumque. Vae, domesticus abactus!",
+            },
+            {
+              title: "Shelby",
+              image: "/images/team/leah.png",
+              text: "Xiphiass sunt liberis de bassus tumultumque. Vae, domesticus abactus!",
+            },
+          ],
+        },
+      ],
+    },
+  };
+};
