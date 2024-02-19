@@ -1,0 +1,79 @@
+[
+  {
+    "__type": "hero",
+    "slides": [
+      {
+        "image": "/images/hero.png",
+        "title": "Beautiful Design"
+      },
+      {
+        "image": "/images/brands/first.png",
+        "title": "Refined Style"
+      },
+      {
+        "image": "/images/brands/second.png",
+        "title": "Incomparable Selection"
+      }
+    ],
+    "interval": 4000,
+    "autoLoop": true
+  },
+  {
+    "__type": "text",
+    "title": "Our Brands",
+    "content": [
+      "Inside Out Architecturals is Utah’s premier decorative tile showroom. Where the function of tile isn’t compromised by an aesthetic that meets your needs, your style.",
+      "We source only the highest quality brands with the most stunning and unique designs."
+    ]
+  },
+  {
+    "__type": "brands",
+    "items": [
+      {
+        "title": "Porcelain",
+        "image": "/images/brands/first.png"
+      },
+      {
+        "title": "Stone",
+        "image": "/images/brands/third.png"
+      },
+      {
+        "title": "Glass",
+        "image": "/images/brands/second.png"
+      },
+      {
+        "title": "Mosaics",
+        "image": "/images/brands/third.png"
+      }
+    ]
+  },
+  {
+    "__type": "text",
+    "title": "Our Team",
+    "content": [
+      "We're are a woman-owned small-business founded in 2010. We pride ourselves on building a close relationship with our clients that allows us to create beautiful tile creations together."
+    ]
+  },
+  {
+    "__type": "brands",
+    "aspectRatio": "square",
+    "alignment": "end",
+    "items": [
+      {
+        "title": "Leah",
+        "image": "/images/team/leah.png",
+        "text": "Xiphiass sunt liberis de bassus tumultumque. Vae, domesticus abactus!"
+      },
+      {
+        "title": "Anna",
+        "image": "/images/team/leah.png",
+        "text": "Xiphiass sunt liberis de bassus tumultumque. Vae, domesticus abactus!"
+      },
+      {
+        "title": "Shelby",
+        "image": "/images/team/leah.png",
+        "text": "Xiphiass sunt liberis de bassus tumultumque. Vae, domesticus abactus!"
+      }
+    ]
+  }
+]

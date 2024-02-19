@@ -13,6 +13,10 @@ const config: Config = {
         "gradient-conic":
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
+      fontFamily: {
+        header: "var(--font-italiana)",
+        body: "var(--font-roboto)",
+      },
       inset: {
         18: "72px",
         34: "136px",

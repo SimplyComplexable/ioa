@@ -57,7 +57,7 @@ const Brands = ({
             alignments[alignment],
           )}
         >
-          <h3 className="px-8 py-4 relative after:block after:top-1/2 after:absolute after:w-full after:h-1/2 after:bg-purple-900 after:-z-10 after:left-0">
+          <h3 className="px-8 py-4 relative after:block after:top-1/2 after:absolute after:w-full after:h-1/2 after:bg-purple-600 after:-z-10 after:left-0">
             {title}
           </h3>
           {text && <p className="text-white">{text}</p>}

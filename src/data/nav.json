@@ -1,12 +1,12 @@
 {
   "items": [
     {
-      "label": "Team",
-      "link": "/#our-team"
+      "label": "Products",
+      "link": "/products"
     },
     {
       "label": "Contact",
-      "link": "/#contact-us"
+      "link": "/contact"
     }
   ]
 }
